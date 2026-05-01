@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Tina Tea — Меню</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #F472B6;
+    --pink-light: #FCE7F3;
+    --pink-deep: #EC4899;
+    --black: #0D0D0D;
+    --dark: #1A1A1A;
+    --card-bg: #1E1218;
+    --border: rgba(244,114,182,0.18);
+    --text: #F9F0F5;
+    --muted: rgba(249,240,245,0.62);
+    --shadow: 0 16px 40px rgba(0,0,0,.25);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.35;
+  }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    text-align: center;
+    padding: 60px 20px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(236,72,153,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 80%, rgba(244,114,182,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 30% 30% at 10% 60%, rgba(244,114,182,0.06) 0%, transparent 50%);
+  }
+
+  .hero-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(244,114,182,0.15);
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .hero-circle:nth-child(2) { width: 600px; height: 600px; animation: pulse 4s ease-in-out infinite; }
+  .hero-circle:nth-child(3) { width: 400px; height: 400px; animation: pulse 4s ease-in-out infinite .5s; }
+  .hero-circle:nth-child(4) { width: 200px; height: 200px; border-color: rgba(244,114,182,0.3); animation: pulse 4s ease-in-out infinite 1s; }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.02); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 24px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    animation: fadeUp .8s ease both;
+  }
+  .hero-tag::before,
+  .hero-tag::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--pink);
+    opacity: 0.5;
+  }
+
+  .hero-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(64px, 12vw, 120px);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    position: relative;
+    animation: fadeUp .8s ease .1s both;
+  }
+  .hero-logo .tina { color: var(--text); }
+  .hero-logo .tea {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--pink);
+    display: block;
+  }
+
+  .hero-heart {
+    font-size: 32px;
+    margin: 20px 0;
+    animation: fadeUp .8s ease .2s both, heartbeat 2s ease-in-out infinite 1s;
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+  }
+
+  .hero-desc {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.7;
+    animation: fadeUp .8s ease .3s both;
+  }
+
+  .hero-address {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    animation: fadeUp .8s ease .4s both;
+  }
+  .hero-address a {
+    color: var(--pink);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity .2s;
+  }
+  .hero-address a:hover { opacity: .7; }
+  .hero-address .addr-text {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: .05em;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    animation: fadeUp .8s ease .6s both;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--pink), transparent);
+    animation: scrollAnim 1.5s ease-in-out infinite;
+  }
+  @keyframes scrollAnim {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  .sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,13,13,0.88);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 14px 0;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    flex-shrink: 0;
+    padding: 7px 16px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .2s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover,
+  .nav-btn.active {
+    background: var(--pink);
+    border-color: var(--pink);
+    color: var(--black);
+  }
+
+  .menu-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  .section {
+    padding-top: 80px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 32px;
+  }
+  .section-icon {
+    font-size: 34px;
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: rgba(244,114,182,0.1);
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .section-title span { color: var(--pink); }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+  .section-note {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 14px;
+  }
+  .items-grid.compact {
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  }
+
+  .item-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    border: 1px solid rgba(244,114,182,0.18);
+    background: var(--card-bg);
+    min-height: 320px;
+    box-shadow: var(--shadow);
+    transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+    isolation: isolate;
+    opacity: 0;
+    transform: translateY(18px) scale(.985);
+    cursor: pointer;
+  }
+  .item-card.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition: opacity .65s ease, transform .65s ease, border-color .35s ease, box-shadow .35s ease;
+  }
+  .item-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    border-color: rgba(244,114,182,.5);
+    box-shadow: 0 18px 44px rgba(0,0,0,.30);
+  }
+  .item-card:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 2px;
+  }
+
+  .item-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.02);
+    transition: transform .75s ease, filter .35s ease;
+    filter: saturate(1.06) contrast(1.04);
+    z-index: 0;
+  }
+  .item-card:hover .item-photo {
+    transform: scale(1.12);
+  }
+
+  .item-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(to top, rgba(13,13,13,.94) 0%, rgba(13,13,13,.78) 34%, rgba(13,13,13,.16) 100%),
+      radial-gradient(circle at top left, rgba(244,114,182,.18), transparent 40%);
+  }
+
+  .item-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(13,13,13,.45);
+    border: 1px solid rgba(255,255,255,.16);
+    backdrop-filter: blur(10px);
+  }
+
+  .item-content {
+    position: relative;
+    z-index: 2;
+    min-height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 18px;
+    gap: 10px;
+  }
+
+  .item-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .item-name {
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #fff;
+    text-shadow: 0 2px 14px rgba(0,0,0,.35);
+  }
+
+  .item-desc {
+    font-size: 13px;
+    line-height: 1.55;
+    color: rgba(249,240,245,.82);
+    max-width: 92%;
+  }
+  .item-volume {
+    font-size: 12px;
+    color: rgba(249,240,245,.72);
+    letter-spacing: .02em;
+  }
+
+  .item-price {
+    flex-shrink: 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--pink);
+    text-shadow: 0 2px 14px rgba(0,0,0,.35);
+    white-space: nowrap;
+  }
+  .item-price span {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(249,240,245,.72);
+  }
+
+  .ice-note {
+    margin-top: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(244,114,182,0.08);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 8px 16px;
+    font-size: 13px;
+    color: var(--muted);
+    flex-wrap: wrap;
+  }
+  .ice-note strong { color: var(--pink); }
+
+  body.modal-open {
+    overflow: hidden;
+  }
+
+  .dish-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(6,6,6,0.78);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .25s ease, visibility .25s ease;
+  }
+  .dish-modal.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .dish-modal-dialog {
+    width: min(760px, 100%);
+    max-height: calc(100vh - 40px);
+    overflow: auto;
+    border-radius: 24px;
+    border: 1px solid rgba(244,114,182,0.28);
+    background: #140c11;
+    box-shadow: 0 26px 70px rgba(0,0,0,.45);
+    display: grid;
+    grid-template-columns: 320px 1fr;
+  }
+  .dish-modal-media {
+    position: relative;
+    min-height: 300px;
+    border-right: 1px solid rgba(244,114,182,0.16);
+    background: #0d0d0d;
+  }
+  .dish-modal-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .dish-modal-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .dish-modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .dish-modal-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,.16);
+    background: rgba(244,114,182,0.14);
+  }
+  .dish-modal-close {
+    width: 36px;
+    height: 36px;
+    border: 1px solid rgba(244,114,182,0.25);
+    border-radius: 10px;
+    background: rgba(244,114,182,0.12);
+    color: var(--text);
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .dish-modal-close:hover {
+    border-color: var(--pink);
+    background: rgba(244,114,182,0.22);
+  }
+  .dish-modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+  }
+  .dish-modal-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .dish-modal-price {
+    color: var(--pink);
+    font-weight: 700;
+  }
+  .dish-modal-block h3 {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: rgba(249,240,245,.68);
+    margin-bottom: 6px;
+  }
+  .dish-modal-block p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(249,240,245,.90);
+  }
+
+  .footer-wrap {
+    margin-top: 80px;
+    background: var(--card-bg);
+    border-top: 1px solid var(--border);
+    padding: 60px 20px;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .footer-logo .tea { color: var(--pink); }
+  .footer-tagline {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 32px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+  }
+  .footer-links a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    transition: all .2s;
+  }
+  .footer-links a:hover {
+    background: var(--pink);
+    border-color: var(--pink);
+    color: var(--black);
+  }
+  .footer-copy {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 24px;
+  }
+
+  .wa-float {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 200;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #25D366;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 30px rgba(37,211,102,0.4);
+    text-decoration: none;
+    font-size: 26px;
+    transition: transform .2s;
+    animation: floatIn .5s ease 1s both;
+  }
+  .wa-float:hover { transform: scale(1.1); }
+  @keyframes floatIn {
+    from { opacity: 0; transform: scale(0) rotate(-45deg); }
+    to { opacity: 1; transform: scale(1) rotate(0); }
+  }
+
+  @media (max-width: 700px) {
+    .section-title { font-size: 24px; }
+    .items-grid { grid-template-columns: 1fr; }
+    .section-header { gap: 12px; }
+    .section-icon { width: 56px; height: 56px; }
+    .hero-logo { font-size: clamp(56px, 18vw, 96px); }
+    .item-card, .item-content { min-height: 290px; }
+    .dish-modal-dialog {
+      grid-template-columns: 1fr;
+    }
+    .dish-modal-media {
+      border-right: 0;
+      border-bottom: 1px solid rgba(244,114,182,0.16);
+      min-height: 220px;
+    }
+    .dish-modal-title {
+      font-size: 28px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-circle"></div>
+
+  <div class="hero-tag">Бишкек · Меню 2025</div>
+  <h1 class="hero-logo">
+    <span class="tina">Tina</span>
+    <span class="tea">Tea</span>
+  </h1>
+  <div class="hero-heart">💗</div>
+  <p class="hero-desc">Все напитки собраны в одном меню: bubble tea, кофейные напитки, лимонады, тёплые чаи, шейки, смузи, блины и мороженое. Каждая позиция теперь оформлена отдельной карточкой с фото-фоном, описанием и анимацией.</p>
+  <div class="hero-address">
+    <span class="addr-text">📍 проспект Чынгыза Айтматова, 5</span>
+    <a href="https://wa.me/996508914100" target="_blank" rel="noopener noreferrer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      +996 508 914 100
+    </a>
+  </div>
+
+  <div class="scroll-hint">
+    <span>Меню</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<nav class="sticky-nav">
+  <div class="nav-inner">
+    <button class="nav-btn" onclick="scrollToSection('lemonades')">🍋 Лимонады</button>
+    <button class="nav-btn" onclick="scrollToSection('bubble')">🧋 Bubble Tea</button>
+    <button class="nav-btn" onclick="scrollToSection('shakes')">🍫 Шейки</button>
+    <button class="nav-btn" onclick="scrollToSection('warmtea')">🍵 Тёплые чаи</button>
+    <button class="nav-btn" onclick="scrollToSection('coffee')">☕ Кофе</button>
+    <button class="nav-btn" onclick="scrollToSection('tea')">🫖 Обычный чай</button>
+    <button class="nav-btn" onclick="scrollToSection('smoothies')">🥭 Смузи</button>
+    <button class="nav-btn" onclick="scrollToSection('milkshakes')">🥛 Молочные</button>
+    <button class="nav-btn" onclick="scrollToSection('blini')">🥞 Блины</button>
+    <button class="nav-btn" onclick="scrollToSection('icecream')">🍦 Мороженое</button>
+    <button class="nav-btn" onclick="scrollToSection('budget')">✨ Лёгкие</button>
+  </div>
+</nav>
+
+<main class="menu-wrap">
+
+  <section class="section" id="lemonades">
+    <div class="section-header">
+      <div class="section-icon">🍋</div>
+      <div>
+        <h2 class="section-title">Ice <span>Лимонады</span></h2>
+        <p class="section-note">Карточки с фото и описанием</p>
+      </div>
+      <div class="section-line"></div>
+    </div>
+    <div class="items-grid">
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1560351520-48e05f3d7d16?auto=format&fit=crop&w=900&q=80" alt="Классический лимонад">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🍋 Лимонад</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Классический</div><div class="item-price">180<span>/200</span> <span>сом</span></div></div>
+          <div class="item-desc">Лимон, апельсин, мята, сироп.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1544984457-8cd3906d1392?auto=format&fit=crop&w=900&q=80" alt="Мохито лимонад">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🍃 Освежающий</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Мохито</div><div class="item-price">200<span>/220</span> <span>сом</span></div></div>
+          <div class="item-desc">Мята, лайм, газировка, сироп.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1617108126666-3b4f0251913a?auto=format&fit=crop&w=900&q=80" alt="Тропический лимонад">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🥭 Тропик</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Тропический лимонад</div><div class="item-price">260<span>/280</span> <span>сом</span></div></div>
+          <div class="item-desc">Манго, маракуйя, ананас, сироп.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1573500883698-e3ef47a95feb?auto=format&fit=crop&w=900&q=80" alt="Красная шапочка лимонад">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🍓 Ягодный</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Красная шапочка</div><div class="item-price">280<span>/300</span> <span>сом</span></div></div>
+          <div class="item-desc">Клубника, апельсин, зелёный чай.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1749280447307-31a68eb38673?auto=format&fit=crop&w=900&q=80" alt="Айс матча">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🍵 Матча</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Айс матча</div><div class="item-price">260<span>/280</span> <span>сом</span></div></div>
+          <div class="item-desc">Матча, молоко, лёд, сироп.</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="bubble">
+    <div class="section-header">
+      <div class="section-icon">🧋</div>
+      <div>
+        <h2 class="section-title">Bubble <span>Tea</span></h2>
+        <p class="section-note">Из меню на фото</p>
+      </div>
+      <div class="section-line"></div>
+    </div>
+    <div class="items-grid">
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1625358442567-239b2be6b7b0?auto=format&fit=crop&w=900&q=80" alt="Классический bubble tea">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🧋 Bubble Tea</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Классический</div><div class="item-price">250<span>/280</span> <span>сом</span></div></div>
+          <div class="item-desc">Молочный чай, взбитые сливки, тапиока.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1647211429169-624da11ce47d?auto=format&fit=crop&w=900&q=80" alt="Манго-маракуйя bubble tea">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🥭 Фруктовый</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Манго-маракуйя</div><div class="item-price">280<span>/300</span> <span>сом</span></div></div>
+          <div class="item-desc">Маракуйя, манго, чай, тапиока.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1589162442917-e055ac8259b7?auto=format&fit=crop&w=900&q=80" alt="Ягодный чай с джус боллом">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🍓 Ягоды</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Ягодный чай с джус боллом</div><div class="item-price">280<span>/300</span> <span>сом</span></div></div>
+          <div class="item-desc">Клубника, малина, чай, джус боллы.</div>
+        </div>
+      </article>
+    </div>
+    <div class="ice-note">Добавки к любому bubble tea: <strong>тапиока 30</strong> · <strong>кокосовые гранулы 65</strong> · <strong>сливочная шапка 50</strong> · <strong>джус боллы 60</strong> · <strong>сливки 40</strong> · <strong>сироп 20</strong></div>
+  </section>
+
+  <section class="section" id="shakes">
+    <div class="section-header">
+      <div class="section-icon">🍫</div>
+      <div>
+        <h2 class="section-title">Бабл<span>шейки</span></h2>
+        <p class="section-note">Сытные сладкие шейки из фото</p>
+      </div>
+      <div class="section-line"></div>
+    </div>
+    <div class="items-grid">
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1608932586263-34c35b35af39?auto=format&fit=crop&w=900&q=80" alt="Нутелла шейк">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🍫 Шейк</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Нутелла</div><div class="item-price">300<span>/320</span> <span>сом</span></div></div>
+          <div class="item-desc">Шоколадная паста, шоколадное молоко, тапиока.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1692812286308-b53c471d8b59?auto=format&fit=crop&w=900&q=80" alt="Рафаэлло шейк">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🥥 Кокос</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Рафаэлло</div><div class="item-price">280<span>/300</span> <span>сом</span></div></div>
+          <div class="item-desc">Белый шоколад, кокосовые стружки, мороженое, молоко, тапиока.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1641665271888-575e46923776?auto=format&fit=crop&w=900&q=80" alt="Орео шейк">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🍪 Cookies</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Орео</div><div class="item-price">300<span>/320</span> <span>сом</span></div></div>
+          <div class="item-desc">Печенье Oreo, мороженое, молоко, тапиока.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1659580462560-395b0c4a34af?auto=format&fit=crop&w=900&q=80" alt="Сникерс шейк">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🥜 Орех</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Сникерс</div><div class="item-price">300<span>/320</span> <span>сом</span></div></div>
+          <div class="item-desc">Арахисовая паста, мороженое, молоко, тапиока.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1473115209096-e0375dd6b3b3?auto=format&fit=crop&w=900&q=80" alt="Баунти шейк">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🥥 Баунти</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Баунти</div><div class="item-price">280<span>/300</span> <span>сом</span></div></div>
+          <div class="item-desc">Паста Баунти, кокосовые стружки, мороженое, молоко, тапиока.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1688683035953-028e6fc07f48?auto=format&fit=crop&w=900&q=80" alt="Горячий шоколад">
+        <div class="item-overlay"></div>
+        <div class="item-badge">☕ Hot</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Горячий шоколад</div><div class="item-price">280<span>/300</span> <span>сом</span></div></div>
+          <div class="item-desc">Густой шоколадный напиток с молоком.</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="warmtea">
+    <div class="section-header">
+      <div class="section-icon">🍵</div>
+      <div>
+        <h2 class="section-title">Тёплые <span>чаи</span></h2>
+        <p class="section-note">С кокосовыми гранулами</p>
+      </div>
+      <div class="section-line"></div>
+    </div>
+    <div class="items-grid">
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1717615720953-300770cd5831?auto=format&fit=crop&w=900&q=80" alt="Чай 4 сезона с апельсином">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🍊 Тёплый чай</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">4 сезона с апельсином</div><div class="item-price">250<span>/280</span> <span>сом</span></div></div>
+          <div class="item-desc">Чай, апельсин, мята, сироп, кокосовые гранулы.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1646308370138-6ed5808a5c22?auto=format&fit=crop&w=900&q=80" alt="Чай с лимоном">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🍋 Цитрус</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Чай с лимоном</div><div class="item-price">250<span>/280</span> <span>сом</span></div></div>
+          <div class="item-desc">Чай, лимон, кокосовые гранулы.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1772498285226-4a8e689a6b46?auto=format&fit=crop&w=900&q=80" alt="Чай с малиной">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🍇 Ягодный</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Чай с малиной</div><div class="item-price">250<span>/280</span> <span>сом</span></div></div>
+          <div class="item-desc">Чай, малина, кокосовые гранулы.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1656936632107-0bfa69ea06de?auto=format&fit=crop&w=900&q=80" alt="Чай с лаймом">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🍈 Лайм</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Чай с лаймом</div><div class="item-price">250<span>/280</span> <span>сом</span></div></div>
+          <div class="item-desc">Чай, лайм, кокосовые гранулы.</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="milkshakes">
+    <div class="section-header">
+      <div class="section-icon">🥛</div>
+      <div>
+        <h2 class="section-title">Молочные <span>шейки</span></h2>
+        <p class="section-note">Мягкие и густые</p>
+      </div>
+      <div class="section-line"></div>
+    </div>
+    <div class="items-grid">
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1685967836529-b0e8d6938227?auto=format&fit=crop&w=900&q=80" alt="Банановый шейк">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🍌 Milkshake</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Банановый шейк</div><div class="item-price">280<span>/300</span> <span>сом</span></div></div>
+          <div class="item-desc">Банан, молочное, взбитые сливки, тапиока.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1649103070940-c1c4f0dcf0ac?auto=format&fit=crop&w=900&q=80" alt="Pink шейк">
+        <div class="item-overlay"></div>
+        <div class="item-badge">💗 Pink</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Pink шейк</div><div class="item-price">280<span>/300</span> <span>сом</span></div></div>
+          <div class="item-desc">Клубника, смородина, малина, мороженое, молоко.</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="smoothies">
+    <div class="section-header">
+      <div class="section-icon">🥭</div>
+      <div>
+        <h2 class="section-title">Классические <span>смузи</span></h2>
+        <p class="section-note">Свежие фруктовые напитки</p>
+      </div>
+      <div class="section-line"></div>
+    </div>
+    <div class="items-grid">
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1589581881796-05e8b66b8259?auto=format&fit=crop&w=900&q=80" alt="Манго-маракуйя смузи">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🥭 Смузи</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Манго-маракуйя</div><div class="item-price">280<span>/300</span> <span>сом</span></div></div>
+          <div class="item-desc">Манго, маракуйя, лёд, газировка, сироп.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1766232584434-caccfb0fcf14?auto=format&fit=crop&w=900&q=80" alt="Розовый сад смузи">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🌹 Ягодный</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Розовый сад</div><div class="item-price">280<span>/300</span> <span>сом</span></div></div>
+          <div class="item-desc">Клубника, малина, смородина, газировка, лёд, сироп.</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="coffee">
+    <div class="section-header">
+      <div class="section-icon">☕</div>
+      <div>
+        <h2 class="section-title">Ко<span>фе</span></h2>
+        <p class="section-note">Горячие и холодные позиции из фото</p>
+      </div>
+      <div class="section-line"></div>
+    </div>
+    <div class="items-grid">
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1638202448050-bddae16dd9be?auto=format&fit=crop&w=900&q=80" alt="Капучино">
+        <div class="item-overlay"></div>
+        <div class="item-badge">☕ Кофе</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Капучино</div><div class="item-price">220<span>/240</span> <span>сом</span></div></div>
+          <div class="item-desc">250 / 300 мл.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1669162364316-a74b2d661d1e?auto=format&fit=crop&w=900&q=80" alt="Латте">
+        <div class="item-overlay"></div>
+        <div class="item-badge">☕ Кофе</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Латте</div><div class="item-price">220<span>/240</span> <span>сом</span></div></div>
+          <div class="item-desc">250 / 300 мл.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1479319416317-5d2d306b13c0?auto=format&fit=crop&w=900&q=80" alt="Мокко">
+        <div class="item-overlay"></div>
+        <div class="item-badge">☕ Кофе</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Мокко</div><div class="item-price">200 <span>сом</span></div></div>
+          <div class="item-desc">250 мл.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1727080409436-356bdc609899?auto=format&fit=crop&w=900&q=80" alt="Флет уайт">
+        <div class="item-overlay"></div>
+        <div class="item-badge">☕ Кофе</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Флет уайт</div><div class="item-price">200 <span>сом</span></div></div>
+          <div class="item-desc">250 мл.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1622465413095-2ee67c192522?auto=format&fit=crop&w=900&q=80" alt="Американо">
+        <div class="item-overlay"></div>
+        <div class="item-badge">☕ Кофе</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Американо</div><div class="item-price">180<span>/200</span> <span>сом</span></div></div>
+          <div class="item-desc">250 / 300 мл.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1650967229895-dc2f27f89813?auto=format&fit=crop&w=900&q=80" alt="Эспрессо">
+        <div class="item-overlay"></div>
+        <div class="item-badge">☕ Кофе</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Эспрессо</div><div class="item-price">150 <span>сом</span></div></div>
+          <div class="item-desc">30 мл.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1643641543738-04aac0809fb0?auto=format&fit=crop&w=900&q=80" alt="Горячий шоколад с какао">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🍫 Шоколад</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Горячий шоколад с какао</div><div class="item-price">220<span>/240</span> <span>сом</span></div></div>
+          <div class="item-desc">250 / 300 мл.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1761673930163-8d3d6d73cd7a?auto=format&fit=crop&w=900&q=80" alt="Айс латте">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🧊 Cold</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Айс латте</div><div class="item-price">240 <span>сом</span></div></div>
+          <div class="item-desc">350 мл.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1770780776794-4bc4e02c3924?auto=format&fit=crop&w=900&q=80" alt="Айс капучино">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🧊 Cold</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Айс капучино</div><div class="item-price">260 <span>сом</span></div></div>
+          <div class="item-desc">350 мл.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1681026859292-58c3b2041bfd?auto=format&fit=crop&w=900&q=80" alt="Айс американо">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🧊 Cold</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Айс американо</div><div class="item-price">180 <span>сом</span></div></div>
+          <div class="item-desc">350 мл.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1669708517808-6ddf07374fd5?auto=format&fit=crop&w=900&q=80" alt="Бамбл">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🍊 Бамбл</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Бамбл</div><div class="item-price">240 <span>сом</span></div></div>
+          <div class="item-desc">350 мл.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1773798795857-15c230fd2e43?auto=format&fit=crop&w=900&q=80" alt="Эспрессо тоник">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🫧 Tonic</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Эспрессо тоник</div><div class="item-price">190 <span>сом</span></div></div>
+          <div class="item-desc">350 мл.</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="tea">
+    <div class="section-header">
+      <div class="section-icon">🫖</div>
+      <div>
+        <h2 class="section-title">Обычный <span>чай</span></h2>
+        <p class="section-note">Самые доступные позиции</p>
+      </div>
+      <div class="section-line"></div>
+    </div>
+    <div class="items-grid compact">
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1594525480694-2d878f9eb08a?auto=format&fit=crop&w=900&q=80" alt="Зелёный чай">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🫖 Чай</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Зелёный</div><div class="item-price">50 <span>сом</span></div></div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1693114812744-ed1b09d05984?auto=format&fit=crop&w=900&q=80" alt="Чёрный чай">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🫖 Чай</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Чёрный</div><div class="item-price">50 <span>сом</span></div></div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1720355340824-cd9f183ab0e3?auto=format&fit=crop&w=900&q=80" alt="Чай с молоком">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🥛 Tea</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">С молоком</div><div class="item-price">60 <span>сом</span></div></div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1646308370138-6ed5808a5c22?auto=format&fit=crop&w=900&q=80" alt="Чай с лимоном">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🍋 Tea</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">С лимоном</div><div class="item-price">60 <span>сом</span></div></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="blini">
+    <div class="section-header">
+      <div class="section-icon">🥞</div>
+      <div>
+        <h2 class="section-title">Блины и <span>начинки</span></h2>
+        <p class="section-note">Как на фото</p>
+      </div>
+      <div class="section-line"></div>
+    </div>
+    <div class="items-grid">
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1668507740203-0654d38b6201?auto=format&fit=crop&w=900&q=80" alt="Блины 1 кг">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🥞 Блины</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Блины 1 кг</div><div class="item-price">240 <span>сом</span></div></div>
+          <div class="item-desc">Подача по весу.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1588285551270-035a6d84c7b1?auto=format&fit=crop&w=900&q=80" alt="Блины 1 шт">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🥞 Блины</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Блины 1 шт</div><div class="item-price">15 <span>сом</span></div></div>
+          <div class="item-desc">Один блин без начинки.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1585491691110-8a7ff6f3158c?auto=format&fit=crop&w=900&q=80" alt="Блины с начинкой">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🍯 Начинка</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">С начинкой 1 шт</div><div class="item-price">30 <span>сом</span></div></div>
+          <div class="item-desc">Мёд, творог, сметана или шоколад.</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="icecream">
+    <div class="section-header">
+      <div class="section-icon">🍦</div>
+      <div>
+        <h2 class="section-title">Моро<span>женое</span></h2>
+        <p class="section-note">Отдельный блок, чтобы сайт не ломался</p>
+      </div>
+      <div class="section-line"></div>
+    </div>
+    <div class="items-grid compact">
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1707553851664-5985b32734c0?auto=format&fit=crop&w=900&q=80" alt="Ванильное мороженое">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🍦 Ice cream</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Ванильное</div><div class="item-price">120 <span>сом</span></div></div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1562790879-dfde82829db0?auto=format&fit=crop&w=900&q=80" alt="Шоколадное мороженое">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🍦 Ice cream</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Шоколадное</div><div class="item-price">120 <span>сом</span></div></div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1629385742818-32909d7b45a2?auto=format&fit=crop&w=900&q=80" alt="Микс мороженое">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🍨 Mix</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Микс</div><div class="item-price">130 <span>сом</span></div></div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1770162939711-1df39eb7f4ab?auto=format&fit=crop&w=900&q=80" alt="Мороженое с топпингом">
+        <div class="item-overlay"></div>
+        <div class="item-badge">✨ Topping</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">С топпингом</div><div class="item-price">от 150 <span>сом</span></div></div>
+        </div>
+      </article>
+    </div>
+    <div class="ice-note">Любой топпинг можно добавить к мороженому — <strong>от +20 сом</strong></div>
+  </section>
+
+  <section class="section" id="budget">
+    <div class="section-header">
+      <div class="section-icon">✨</div>
+      <div>
+        <h2 class="section-title">Лёгкие <span>и бюджетные</span></h2>
+        <p class="section-note">Новые позиции в похожей дешёвой категории</p>
+      </div>
+      <div class="section-line"></div>
+    </div>
+    <div class="items-grid">
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1759692586961-af88fb3b55c7?auto=format&fit=crop&w=900&q=80" alt="Лимонная вода">
+        <div class="item-overlay"></div>
+        <div class="item-badge">💧 Лёгкое</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Лимонная вода</div><div class="item-price">80 <span>сом</span></div></div>
+          <div class="item-desc">Вода, лимон, лёд, мята.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1599390719613-912787a6e65a?auto=format&fit=crop&w=900&q=80" alt="Чай со льдом">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🧊 Ice tea</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Чай со льдом</div><div class="item-price">60 <span>сом</span></div></div>
+          <div class="item-desc">Чай, лёд, лимон.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1595763603216-41c9e72e41bc?auto=format&fit=crop&w=900&q=80" alt="Лайм-спритц">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🥤 Spritz</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Лайм-спритц</div><div class="item-price">130 <span>сом</span></div></div>
+          <div class="item-desc">Лайм, газировка, лёд, сироп.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1654923064639-834d2bf32716?auto=format&fit=crop&w=900&q=80" alt="Яблочный айс-ти">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🍏 Айс-ти</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Яблочный айс-ти</div><div class="item-price">120 <span>сом</span></div></div>
+          <div class="item-desc">Чай, яблочный сок, лёд, сироп.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1676105797000-323c37de780c?auto=format&fit=crop&w=900&q=80" alt="Огуречный мохито">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🥒 Мохито</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Огуречный мохито</div><div class="item-price">130 <span>сом</span></div></div>
+          <div class="item-desc">Огурец, мята, лайм, газировка.</div>
+        </div>
+      </article>
+      <article class="item-card reveal">
+        <img class="item-photo" src="https://images.unsplash.com/photo-1610307540315-0d3f322403ff?auto=format&fit=crop&w=900&q=80" alt="Апельсиновый спритц">
+        <div class="item-overlay"></div>
+        <div class="item-badge">🍊 Spritz</div>
+        <div class="item-content">
+          <div class="item-top"><div class="item-name">Апельсиновый спритц</div><div class="item-price">140 <span>сом</span></div></div>
+          <div class="item-desc">Апельсин, вода, лёд, газировка.</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<div class="footer-wrap">
+  <div class="footer-logo">Tina <span class="tea">Tea</span></div>
+  <p class="footer-tagline">Каждый день · Свежие напитки · С любовью 💗</p>
+  <div class="footer-links">
+    <a href="https://wa.me/996508914100" target="_blank" rel="noopener noreferrer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+    <a href="https://maps.google.com/?q=проспект+Чынгыза+Айтматова+5+Бишкек" target="_blank" rel="noopener noreferrer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      На карте
+    </a>
+  </div>
+  <p class="footer-copy">проспект Чынгыза Айтматова, 5 · Бишкек · © Tina Tea 2025</p>
+</div>
+
+<a href="https://wa.me/996508914100" class="wa-float" title="Написать в WhatsApp" target="_blank" rel="noopener noreferrer">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<div class="dish-modal" id="dishModal" aria-hidden="true">
+  <div class="dish-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="dishModalTitle">
+    <div class="dish-modal-media">
+      <img id="dishModalImage" alt="" />
+    </div>
+    <div class="dish-modal-body">
+      <div class="dish-modal-head">
+        <span class="dish-modal-badge" id="dishModalBadge">Позиция</span>
+        <button class="dish-modal-close" id="dishModalClose" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <h2 class="dish-modal-title" id="dishModalTitle">Название блюда</h2>
+      <div class="dish-modal-meta">
+        <span id="dishModalSection">Меню</span>
+        <span>•</span>
+        <span class="dish-modal-price" id="dishModalPrice">Цена</span>
+      </div>
+      <div class="dish-modal-block">
+        <h3>Описание</h3>
+        <p id="dishModalDescription">Описание позиции.</p>
+      </div>
+      <div class="dish-modal-block">
+        <h3>Состав</h3>
+        <p id="dishModalIngredients">Состав позиции.</p>
+      </div>
+      <div class="dish-modal-block">
+        <h3>Объём</h3>
+        <p id="dishModalVolume">Объём позиции.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  const sections = ['lemonades','bubble','shakes','warmtea','milkshakes','smoothies','coffee','tea','blini','icecream','budget'];
+  const btns = document.querySelectorAll('.nav-btn');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const idx = sections.indexOf(e.target.id);
+        btns.forEach(b => b.classList.remove('active'));
+        if (idx >= 0) btns[idx].classList.add('active');
+      }
+    });
+  }, { threshold: 0.35 });
+
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) observer.observe(el);
+  });
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  const dishModal = document.getElementById('dishModal');
+  const dishModalClose = document.getElementById('dishModalClose');
+  const dishModalBadge = document.getElementById('dishModalBadge');
+  const dishModalTitle = document.getElementById('dishModalTitle');
+  const dishModalSection = document.getElementById('dishModalSection');
+  const dishModalPrice = document.getElementById('dishModalPrice');
+  const dishModalDescription = document.getElementById('dishModalDescription');
+  const dishModalIngredients = document.getElementById('dishModalIngredients');
+  const dishModalVolume = document.getElementById('dishModalVolume');
+  const dishModalImage = document.getElementById('dishModalImage');
+
+  let lastFocusedCard = null;
+
+  function cleanText(text) {
+    return (text || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function makeDishKey(sectionId, name) {
+    return `${sectionId}::${name}`;
+  }
+
+  const sectionVolumeDefaults = {
+    lemonades: '500 / 700 мл',
+    bubble: '500 / 700 мл',
+    shakes: '450 / 600 мл',
+    warmtea: '500 / 700 мл',
+    milkshakes: '450 / 600 мл',
+    smoothies: '450 / 600 мл',
+    budget: '400 мл',
+    tea: '300 мл'
+  };
+
+  const volumeOverrides = {
+    'coffee::Капучино': '250 / 300 мл',
+    'coffee::Латте': '250 / 300 мл',
+    'coffee::Мокко': '250 мл',
+    'coffee::Флет уайт': '250 мл',
+    'coffee::Американо': '250 / 300 мл',
+    'coffee::Эспрессо': '30 мл',
+    'coffee::Горячий шоколад с какао': '250 / 300 мл',
+    'coffee::Айс латте': '350 мл',
+    'coffee::Айс капучино': '350 мл',
+    'coffee::Айс американо': '350 мл',
+    'coffee::Бамбл': '350 мл',
+    'coffee::Эспрессо тоник': '350 мл',
+    'shakes::Горячий шоколад': '350 / 450 мл',
+    'blini::Блины 1 кг': '1 кг',
+    'blini::Блины 1 шт': '1 шт (~80 г)',
+    'blini::С начинкой 1 шт': '1 шт (~100 г)',
+    'icecream::Ванильное': '1 шарик (~80 г)',
+    'icecream::Шоколадное': '1 шарик (~80 г)',
+    'icecream::Микс': '2 шарика (~160 г)',
+    'icecream::С топпингом': '1 шарик + топпинг (~90–110 г)'
+  };
+
+  const ingredientsOverrides = {
+    'lemonades::Классический': 'Лимонный фреш, апельсиновый сок, мята, сахарный сироп, газированная вода, лёд.',
+    'lemonades::Мохито': 'Лайм, свежая мята, сахарный сироп, газированная вода, колотый лёд.',
+    'lemonades::Тропический лимонад': 'Пюре манго, пюре маракуйи, ананасовый сок, сироп, газированная вода, лёд.',
+    'lemonades::Красная шапочка': 'Клубничное пюре, апельсиновый сок, зелёный чай, сироп, лёд.',
+    'lemonades::Айс матча': 'Матча, молоко, ванильный сироп, лёд.',
+    'bubble::Классический': 'Чёрный чай, молоко, сливочная шапка, тапиока, лёд.',
+    'bubble::Манго-маракуйя': 'Чёрный чай, пюре манго, пюре маракуйи, тапиока, лёд.',
+    'bubble::Ягодный чай с джус боллом': 'Ягодный чай, клубничный и малиновый сироп, джус боллы, лёд.',
+    'shakes::Нутелла': 'Шоколадная паста Nutella, молоко, мороженое, тапиока.',
+    'shakes::Рафаэлло': 'Белый шоколад, кокосовая стружка, ванильное мороженое, молоко, тапиока.',
+    'shakes::Орео': 'Печенье Oreo, ванильное мороженое, молоко, тапиока.',
+    'shakes::Сникерс': 'Арахисовая паста, шоколадный соус, мороженое, молоко, тапиока.',
+    'shakes::Баунти': 'Кокосовая паста, шоколадный соус, мороженое, молоко, тапиока.',
+    'shakes::Горячий шоколад': 'Тёмный шоколад, какао, молоко, сахар по вкусу.',
+    'warmtea::4 сезона с апельсином': 'Чёрный чай, апельсин, мята, сироп, кокосовые гранулы.',
+    'warmtea::Чай с лимоном': 'Чёрный чай, лимон, сироп, кокосовые гранулы.',
+    'warmtea::Чай с малиной': 'Чёрный чай, малиновый сироп, ягоды малины, кокосовые гранулы.',
+    'warmtea::Чай с лаймом': 'Чёрный чай, лайм, сироп, кокосовые гранулы.',
+    'milkshakes::Банановый шейк': 'Банан, молоко, мороженое, взбитые сливки, тапиока.',
+    'milkshakes::Pink шейк': 'Клубника, малина, смородина, молоко, мороженое.',
+    'smoothies::Манго-маракуйя': 'Манго, маракуйя, лёд, минеральная вода, сироп.',
+    'smoothies::Розовый сад': 'Клубника, малина, смородина, лёд, минеральная вода, сироп.',
+    'coffee::Капучино': 'Эспрессо (двойной шот), молоко, плотная молочная пена.',
+    'coffee::Латте': 'Эспрессо, молоко, тонкая молочная пена.',
+    'coffee::Мокко': 'Эспрессо, молоко, какао/шоколадный соус, молочная пена.',
+    'coffee::Флет уайт': 'Двойной эспрессо, молоко с микропеной.',
+    'coffee::Американо': 'Эспрессо, горячая вода.',
+    'coffee::Эспрессо': '100% арабика, шот эспрессо.',
+    'coffee::Горячий шоколад с какао': 'Какао, молоко, шоколадный соус, сахар по вкусу.',
+    'coffee::Айс латте': 'Эспрессо, холодное молоко, лёд.',
+    'coffee::Айс капучино': 'Эспрессо, молоко, холодная пена, лёд.',
+    'coffee::Айс американо': 'Эспрессо, вода, лёд.',
+    'coffee::Бамбл': 'Эспрессо, апельсиновый сок, лёд, цитрусовый сироп.',
+    'coffee::Эспрессо тоник': 'Эспрессо, тоник, лёд, долька лимона.',
+    'tea::Зелёный': 'Листовой зелёный чай, горячая вода.',
+    'tea::Чёрный': 'Листовой чёрный чай, горячая вода.',
+    'tea::С молоком': 'Чёрный чай, молоко, сахар по желанию.',
+    'tea::С лимоном': 'Чёрный чай, лимон, сахар по желанию.',
+    'blini::Блины 1 кг': 'Блинное тесто: молоко, яйцо, мука, сахар, соль, масло.',
+    'blini::Блины 1 шт': 'Блинное тесто: молоко, яйцо, мука, сахар, соль, масло.',
+    'blini::С начинкой 1 шт': 'Блин + начинка на выбор: мёд, творог, сметана или шоколад.',
+    'icecream::Ванильное': 'Сливочное ванильное мороженое.',
+    'icecream::Шоколадное': 'Сливочное шоколадное мороженое.',
+    'icecream::Микс': 'Комбинация ванильного и шоколадного мороженого.',
+    'icecream::С топпингом': 'Мороженое + топпинг на выбор: шоколад, карамель или ягоды.',
+    'budget::Лимонная вода': 'Охлаждённая вода, лимон, мята, лёд.',
+    'budget::Чай со льдом': 'Чёрный чай, лимон, лёд.',
+    'budget::Лайм-спритц': 'Лайм, газированная вода, сироп, лёд.',
+    'budget::Яблочный айс-ти': 'Чёрный чай, яблочный сок, сироп, лёд.',
+    'budget::Огуречный мохито': 'Огурец, лайм, мята, газированная вода, лёд.',
+    'budget::Апельсиновый спритц': 'Апельсиновый сок, газированная вода, лёд.'
+  };
+
+  function inferVolume(key, sectionId, existingDesc) {
+    if (volumeOverrides[key]) return volumeOverrides[key];
+    const defaultVolume = sectionVolumeDefaults[sectionId];
+    if (defaultVolume) return defaultVolume;
+    const fromDesc = cleanText(existingDesc).match(/\d+\s*(?:\/\s*\d+)?\s*мл/i);
+    if (fromDesc) return fromDesc[0];
+    return 'Уточняйте у бариста';
+  }
+
+  function inferIngredients(key, existingDesc) {
+    if (ingredientsOverrides[key]) return ingredientsOverrides[key];
+    const desc = cleanText(existingDesc);
+    if (!desc) return 'Состав уточняйте у бариста.';
+    if (/^\d+\s*(?:\/\s*\d+)?\s*мл\.?$/i.test(desc)) return 'Состав уточняйте у бариста.';
+    return desc.endsWith('.') ? desc : `${desc}.`;
+  }
+
+  function applyDishDetails() {
+    document.querySelectorAll('.item-card').forEach(card => {
+      const sectionId = card.closest('.section')?.id || '';
+      const name = cleanText(card.querySelector('.item-name')?.textContent);
+      if (!name) return;
+
+      const key = makeDishKey(sectionId, name);
+      const descEl = card.querySelector('.item-desc');
+      const existingDesc = cleanText(descEl?.textContent);
+      const ingredients = inferIngredients(key, existingDesc);
+      const volume = inferVolume(key, sectionId, existingDesc);
+
+      let descriptionEl = descEl;
+      if (!descriptionEl) {
+        descriptionEl = document.createElement('div');
+        descriptionEl.className = 'item-desc';
+        card.querySelector('.item-content')?.appendChild(descriptionEl);
+      }
+      descriptionEl.textContent = ingredients;
+
+      let volumeEl = card.querySelector('.item-volume');
+      if (!volumeEl) {
+        volumeEl = document.createElement('div');
+        volumeEl.className = 'item-volume';
+        descriptionEl.insertAdjacentElement('afterend', volumeEl);
+      }
+      volumeEl.textContent = `Объём: ${volume}`;
+
+      card.dataset.ingredients = ingredients;
+      card.dataset.volume = volume;
+      card.dataset.sectionId = sectionId;
+    });
+  }
+
+  function getDescription(name, section, volume) {
+    return `${name} из раздела «${section}». Подача: ${volume}.`;
+  }
+
+  function openDishModal(card) {
+    const name = cleanText(card.querySelector('.item-name')?.textContent) || 'Позиция меню';
+    const badge = cleanText(card.querySelector('.item-badge')?.textContent) || 'Позиция';
+    const price = cleanText(card.querySelector('.item-price')?.textContent) || 'Цена уточняется';
+    const ingredients = cleanText(card.dataset.ingredients) || 'Состав уточняйте у бариста.';
+    const volume = cleanText(card.dataset.volume) || 'Уточняйте у бариста';
+    const section = cleanText(card.closest('.section')?.querySelector('.section-title')?.textContent) || 'Меню';
+    const image = card.querySelector('.item-photo');
+    const imageSrc = image?.getAttribute('src') || '';
+    const imageAlt = cleanText(image?.getAttribute('alt')) || name;
+
+    dishModalBadge.textContent = badge;
+    dishModalTitle.textContent = name;
+    dishModalSection.textContent = section;
+    dishModalPrice.textContent = price;
+    dishModalDescription.textContent = getDescription(name, section, volume);
+    dishModalIngredients.textContent = ingredients;
+    dishModalVolume.textContent = volume;
+
+    if (imageSrc) {
+      dishModalImage.src = imageSrc;
+      dishModalImage.alt = imageAlt;
+      dishModalImage.hidden = false;
+    } else {
+      dishModalImage.hidden = true;
+      dishModalImage.removeAttribute('src');
+      dishModalImage.alt = '';
+    }
+
+    lastFocusedCard = card;
+    dishModal.classList.add('open');
+    dishModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    dishModalClose.focus();
+  }
+
+  function closeDishModal() {
+    if (!dishModal.classList.contains('open')) return;
+    dishModal.classList.remove('open');
+    dishModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    if (lastFocusedCard) lastFocusedCard.focus();
+  }
+
+  applyDishDetails();
+
+  document.querySelectorAll('.item-card').forEach(card => {
+    const name = cleanText(card.querySelector('.item-name')?.textContent);
+    const volume = cleanText(card.dataset.volume);
+    card.setAttribute('role', 'button');
+    card.setAttribute('tabindex', '0');
+    card.setAttribute('aria-haspopup', 'dialog');
+    if (name) {
+      const volumeLabel = volume ? `, объём ${volume}` : '';
+      card.setAttribute('aria-label', `Открыть карточку: ${name}${volumeLabel}`);
+    }
+
+    card.addEventListener('click', () => openDishModal(card));
+    card.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openDishModal(card);
+      }
+    });
+  });
+
+  dishModalClose.addEventListener('click', closeDishModal);
+  dishModal.addEventListener('click', (event) => {
+    if (event.target === dishModal) closeDishModal();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeDishModal();
+  });
+</script>
+</body>
+</html>
